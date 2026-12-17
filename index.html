@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora Técnica de Ozono (g/Nm³ a g/h)</title>
-    <!-- Tailwind CSS para diseño moderno, limpio y responsive -->
+    <title>O₃ CalcPro — Calculadora Técnica de Ozono (Aire / Concentrador O₂)</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuente Inter y JetBrains Mono para lectura industrial de precisión -->
+    <!-- Fuentes Inter y JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -17,12 +17,6 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        slate: {
-                            850: '#172033',
-                            950: '#0b1120',
-                        }
                     }
                 }
             }
@@ -38,16 +32,16 @@
         }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-slate-950">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-sky-200 selection:text-sky-900">
 
     <!-- Notificación Toast Flotante -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Cabecera Técnica -->
-    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-30 shadow-md">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- Cabecera Clara -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-inner">
+                <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600 shadow-sm">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                         <circle cx="12" cy="7" r="3"></circle>
                         <circle cx="6" cy="17" r="3"></circle>
@@ -56,50 +50,86 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
                         O₃ CalcPro
-                        <span class="text-xs font-mono uppercase px-2 py-0.5 rounded-md bg-cyan-950 text-cyan-300 border border-cyan-800/60">Industrial</span>
+                        <span class="text-[11px] font-mono uppercase px-2 py-0.5 rounded-md bg-sky-100 text-sky-700 border border-sky-200 font-semibold">Industrial</span>
                     </h1>
-                    <p class="text-xs text-slate-400">Conversión g/Nm³ → g/h y Rendimiento de Reactor</p>
+                    <p class="text-xs text-slate-500">Cálculo por Bomba de Aire Ambiente o Concentrador de Oxígeno (O₂)</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2.5">
-                <!-- Indicador de estado de Realtime Database -->
-                <div id="db-status-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 text-xs font-medium">
+                <div id="db-status-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-medium">
                     <span id="db-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                    <span id="db-status-text" class="text-slate-300">Conectando DB...</span>
+                    <span id="db-status-text" class="text-slate-600">Conectando DB...</span>
                 </div>
 
-                <button type="button" onclick="resetDefaults()" class="px-3 py-2 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5">
+                <button type="button" onclick="resetDefaults()" class="px-3 py-2 text-xs font-semibold rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 transition flex items-center gap-1.5 shadow-sm">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                     Restablecer
+                </button>
+            </div>
+        </div>
+
+        <!-- SELECTOR DE 2 PANTALLAS (PESTAÑAS) -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-3">
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl border border-slate-200 max-w-xl">
+                <button
+                    type="button"
+                    id="tab-aire"
+                    onclick="switchMode('aire')"
+                    class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-sky-700 shadow-sm border border-sky-200"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5a2 2 0 112 2H3m15 5a2 2 0 11-2 2H3m8 5a2 2 0 102-2H3"></path>
+                    </svg>
+                    <span>Bomba Aire Ambiente</span>
+                </button>
+                <button
+                    type="button"
+                    id="tab-oxigeno"
+                    onclick="switchMode('oxigeno')"
+                    class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/60 border border-transparent"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"></path>
+                    </svg>
+                    <span>Concentrador de O₂</span>
                 </button>
             </div>
         </div>
     </header>
 
     <!-- Contenido Principal -->
-    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-        <!-- Grid Principal: Formulario (Izquierda) + Resultados (Derecha) -->
+        <!-- Banner informativo según la pantalla activa -->
+        <div id="mode-banner" class="bg-sky-50 border border-sky-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-sky-900 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <span id="mode-banner-dot" class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                <span id="mode-banner-text"><strong>Modo Aire Ambiente (~21% O₂):</strong> Cálculo con densidad de aire seco (1.293 kg/Nm³). Ideal para bombas de caudal alto (30 – 100 L/min).</span>
+            </div>
+            <span id="mode-banner-badge" class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-sky-700 border border-sky-200">1% wt ≈ 12.93 g/Nm³</span>
+        </div>
+
+        <!-- Grid Principal -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-            <!-- COLUMNA IZQUIERDA: 3 PARÁMETROS DE ENTRADA -->
-            <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <h2 class="text-sm font-semibold uppercase tracking-wider text-cyan-400 flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                        1. Datos de Medición
+            <!-- COLUMNA IZQUIERDA: PARÁMETROS DE ENTRADA -->
+            <section class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h2 id="section1-title" class="text-sm font-bold uppercase tracking-wider text-sky-700 flex items-center gap-2">
+                        <span id="section1-dot" class="w-2 h-2 rounded-full bg-sky-500"></span>
+                        1. Datos de Medición (Aire)
                     </h2>
-                    <span class="text-xs text-slate-500">Cálculo en tiempo real</span>
+                    <span class="text-xs text-slate-400 font-medium">Tiempo real</span>
                 </div>
 
                 <!-- CAMPO 1: Lectura del analizador (g/Nm3) -->
                 <div class="space-y-1.5">
-                    <label for="input-conc" class="block text-sm font-medium text-slate-200 flex justify-between">
+                    <label for="input-conc" class="block text-sm font-semibold text-slate-800 flex justify-between">
                         <span>1. Lectura del Analizador</span>
-                        <span class="text-xs font-mono text-cyan-400">g/Nm³</span>
+                        <span class="text-xs font-mono text-sky-600">g/Nm³</span>
                     </label>
                     <div class="relative">
                         <input
@@ -110,45 +140,69 @@
                             value="6.06"
                             placeholder="Ej: 6.06"
                             oninput="calculateOzone()"
-                            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 rounded-xl px-4 py-3 text-lg font-mono font-bold text-white placeholder-slate-600 outline-none transition"
+                            class="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 rounded-xl px-4 py-3 text-lg font-mono font-bold text-slate-900 placeholder-slate-400 outline-none transition"
                         >
-                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">g/Nm³</span>
+                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-500 bg-white px-2 py-1 rounded-md border border-slate-200">g/Nm³</span>
                     </div>
-                    <p class="text-xs text-slate-400">Concentración medida en la celda del analizador de ozono.</p>
+                    <p id="conc-help" class="text-xs text-slate-500">Concentración típica con bomba de aire: 4 – 20 g/Nm³.</p>
                 </div>
 
-                <!-- CAMPO 2: Caudal de la bomba de aire (L/min) -->
+                <!-- CAMPO 2: Caudal (Bomba o Concentrador) -->
                 <div class="space-y-1.5">
-                    <label for="input-flow" class="block text-sm font-medium text-slate-200 flex justify-between">
-                        <span>2. Caudal Bomba de Aire</span>
-                        <span class="text-xs font-mono text-cyan-400">L/min</span>
-                    </label>
+                    <div class="flex items-center justify-between">
+                        <label id="flow-label" for="input-flow" class="block text-sm font-semibold text-slate-800">
+                            2. Caudal Bomba de Aire
+                        </label>
+                        <select id="input-flow-unit" onchange="calculateOzone()" class="text-xs font-mono font-semibold text-sky-700 bg-sky-50 border border-sky-200 rounded-lg px-2 py-1 outline-none cursor-pointer">
+                            <option value="lmin" selected>L/min</option>
+                            <option value="lh">L/h</option>
+                            <option value="nm3h">Nm³/h</option>
+                        </select>
+                    </div>
                     <div class="relative">
                         <input
                             type="number"
                             id="input-flow"
-                            step="0.5"
+                            step="0.1"
                             min="0"
                             value="55"
                             placeholder="Ej: 55"
                             oninput="calculateOzone()"
-                            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 rounded-xl px-4 py-3 text-lg font-mono font-bold text-white placeholder-slate-600 outline-none transition"
+                            class="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 rounded-xl px-4 py-3 text-lg font-mono font-bold text-slate-900 placeholder-slate-400 outline-none transition"
                         >
-                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">L/min</span>
+                        <span id="flow-unit-badge" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-500 bg-white px-2 py-1 rounded-md border border-slate-200">L/min</span>
                     </div>
-                    <div class="flex flex-wrap gap-1.5 pt-1">
-                        <button type="button" onclick="setFlow(30)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">30 L/m</button>
-                        <button type="button" onclick="setFlow(55)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-cyan-950/70 hover:bg-cyan-900 text-cyan-300 border border-cyan-700/60 transition">55 L/m (Defecto)</button>
-                        <button type="button" onclick="setFlow(80)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">80 L/m</button>
-                        <button type="button" onclick="setFlow(100)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">100 L/m</button>
+                    <!-- Botones rápidos dinámicos según la pantalla -->
+                    <div id="flow-presets" class="flex flex-wrap gap-1.5 pt-1"></div>
+                </div>
+
+                <!-- CAMPO EXTRA SOLO PARA CONCENTRADOR O2: Pureza de Oxígeno -->
+                <div id="o2-purity-group" class="space-y-1.5 hidden">
+                    <label for="input-purity" class="block text-sm font-semibold text-slate-800 flex justify-between">
+                        <span>Pureza de O₂ del Concentrador</span>
+                        <span class="text-xs font-mono text-emerald-600">% O₂</span>
+                    </label>
+                    <div class="relative">
+                        <input
+                            type="number"
+                            id="input-purity"
+                            step="1"
+                            min="80"
+                            max="100"
+                            value="93"
+                            oninput="calculateOzone()"
+                            class="w-full bg-slate-50 border border-emerald-300 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 rounded-xl px-4 py-2.5 text-base font-mono font-bold text-slate-900 outline-none transition"
+                        >
+                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">%</span>
                     </div>
+                    <p class="text-xs text-slate-500">Estándar industrial típico: 90% – 95% de pureza de oxígeno.</p>
                 </div>
 
                 <!-- CAMPO 3: Gramaje Nominal del Reactor (g/h) -->
                 <div class="space-y-1.5">
-                    <label for="input-reactor" class="block text-sm font-medium text-slate-200 flex justify-between">
+                    <label for="input-reactor" class="block text-sm font-semibold text-slate-800 flex justify-between">
                         <span>3. Gramaje Nominal del Reactor</span>
-                        <span class="text-xs font-mono text-cyan-400">g/h</span>
+                        <span class="text-xs font-mono text-sky-600">g/h</span>
                     </label>
                     <div class="relative">
                         <input
@@ -159,191 +213,200 @@
                             value="20"
                             placeholder="Ej: 20"
                             oninput="calculateOzone()"
-                            class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 rounded-xl px-4 py-3 text-lg font-mono font-bold text-white placeholder-slate-600 outline-none transition"
+                            class="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-200 rounded-xl px-4 py-3 text-lg font-mono font-bold text-slate-900 placeholder-slate-400 outline-none transition"
                         >
-                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 bg-slate-900 px-2 py-1 rounded border border-slate-800">g/h</span>
+                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-500 bg-white px-2 py-1 rounded-md border border-slate-200">g/h</span>
                     </div>
                     <div class="flex flex-wrap gap-1.5 pt-1">
-                        <button type="button" onclick="setReactor(5)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">5g</button>
-                        <button type="button" onclick="setReactor(7)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">7g</button>
-                        <button type="button" onclick="setReactor(10)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">10g</button>
-                        <button type="button" onclick="setReactor(14)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">14g</button>
-                        <button type="button" onclick="setReactor(20)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">20g</button>
-                        <button type="button" onclick="setReactor(28)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">28g</button>
-                        <button type="button" onclick="setReactor(30)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">30g</button>
-                        <button type="button" onclick="setReactor(50)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">50g</button>
+                        <button type="button" onclick="setReactor(5)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">5g</button>
+                        <button type="button" onclick="setReactor(7)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">7g</button>
+                        <button type="button" onclick="setReactor(10)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">10g</button>
+                        <button type="button" onclick="setReactor(14)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">14g</button>
+                        <button type="button" onclick="setReactor(20)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold transition">20g</button>
+                        <button type="button" onclick="setReactor(28)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">28g</button>
+                        <button type="button" onclick="setReactor(30)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">30g</button>
+                        <button type="button" onclick="setReactor(50)" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">50g</button>
                     </div>
                 </div>
 
-                <!-- Nota técnica aclaratoria sobre flujo de muestreo del analizador -->
-                <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 text-xs text-slate-300 leading-relaxed flex gap-2.5">
-                    <svg class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <!-- Referencia rápida -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 leading-relaxed flex gap-2.5">
+                    <svg class="w-5 h-5 text-sky-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <div>
-                        <strong class="text-cyan-300 block mb-0.5">Nota técnica sobre caudal de muestreo:</strong>
-                        La concentración (<span class="font-mono text-slate-200">g/Nm³</span>) es independiente del flujo de muestreo del analizador siempre que el caudal sea suficiente para purgar la celda. La producción total de ozono depende exclusivamente del caudal total de la <strong>bomba de aire</strong> (<span class="font-mono text-slate-200" id="note-flow-val">55 L/min</span>).
+                        <strong class="text-slate-800 block mb-0.5">Referencia rápida de cálculo:</strong>
+                        Para un caudal de <span class="font-mono font-bold text-slate-900" id="note-flow-val">55.0 L/min</span> (<span class="font-mono font-semibold text-sky-700" id="note-nm3-val">3.300 Nm³/h</span>), tu reactor debería marcar <span class="font-mono font-bold text-emerald-700" id="note-target-conc">6.06 g/Nm³</span> para alcanzar el 100% nominal.
                     </div>
                 </div>
             </section>
 
-            <!-- COLUMNA DERECHA: PANEL DE RESULTADOS Y RENDIMIENTO -->
+            <!-- COLUMNA DERECHA: RESULTADOS Y RENDIMIENTO -->
             <section class="lg:col-span-7 space-y-6">
 
-                <!-- Tarjeta Principal de Resultados -->
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-6">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                        <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-400">
+                <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-700">
                             2. Producción Real y Rendimiento
                         </h2>
-                        <span id="status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                            Óptimo
+                        <span id="status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Óptimo (≥85%)
                         </span>
                     </div>
 
-                    <!-- KPIs Principales en 2 columnas -->
+                    <!-- KPIs Principales -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- KPI 1: Gramaje Producido -->
-                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
-                            <div class="text-xs font-medium uppercase tracking-wider text-slate-400 mb-1">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
                                 Gramaje Real Producido
                             </div>
                             <div class="flex items-baseline gap-2 my-1">
-                                <span id="res-grams-hour" class="text-4xl sm:text-5xl font-mono font-bold text-white tracking-tight">20.00</span>
-                                <span class="text-lg font-mono font-semibold text-cyan-400">g/h</span>
+                                <span id="res-grams-hour" class="text-4xl sm:text-5xl font-mono font-bold text-slate-900 tracking-tight">20.00</span>
+                                <span class="text-lg font-mono font-bold text-sky-600">g/h</span>
                             </div>
-                            <div class="text-xs text-slate-400 font-mono mt-2 pt-2 border-t border-slate-800/80 flex justify-between">
-                                <span>Producción por minuto:</span>
-                                <span id="res-grams-min" class="text-slate-200 font-semibold">0.333 g/min</span>
+                            <div class="text-xs text-slate-500 font-mono mt-2 pt-2 border-t border-slate-200 flex justify-between">
+                                <span>Por minuto:</span>
+                                <span id="res-grams-min" class="text-slate-800 font-bold">0.333 g/min</span>
                             </div>
                         </div>
 
-                        <!-- KPI 2: Porcentaje de Funcionamiento -->
-                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
-                            <div class="text-xs font-medium uppercase tracking-wider text-slate-400 mb-1">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">
                                 Porcentaje de Funcionamiento
                             </div>
                             <div class="flex items-baseline gap-2 my-1">
-                                <span id="res-percent" class="text-4xl sm:text-5xl font-mono font-bold text-emerald-400 tracking-tight">100.0</span>
+                                <span id="res-percent" class="text-4xl sm:text-5xl font-mono font-bold text-emerald-600 tracking-tight">100.0</span>
                                 <span class="text-2xl font-mono font-semibold text-slate-400">%</span>
                             </div>
-                            <div class="text-xs text-slate-400 font-mono mt-2 pt-2 border-t border-slate-800/80 flex justify-between">
+                            <div class="text-xs text-slate-500 font-mono mt-2 pt-2 border-t border-slate-200 flex justify-between">
                                 <span>Capacidad nominal:</span>
-                                <span id="res-nominal-ref" class="text-slate-200 font-semibold">20.0 g/h</span>
+                                <span id="res-nominal-ref" class="text-slate-800 font-bold">20.0 g/h</span>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- KPIs Secundarios -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white border border-slate-200 rounded-xl p-3">
+                            <span class="text-slate-500 block font-medium">Producción diaria (24h)</span>
+                            <span id="res-kg-day" class="text-base font-mono font-bold text-slate-800">0.480 kg/día</span>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-xl p-3">
+                            <span class="text-slate-500 block font-medium">Objetivo para 100%</span>
+                            <span id="res-target-conc" class="text-base font-mono font-bold text-sky-700">6.06 g/Nm³</span>
+                        </div>
+                        <div class="bg-white border border-slate-200 rounded-xl p-3">
+                            <span id="res-wt-label" class="text-slate-500 block font-medium">Concentración (% wt)</span>
+                            <span id="res-wt" class="text-base font-mono font-bold text-slate-800">0.47% wt</span>
                         </div>
                     </div>
 
                     <!-- Barra Visual de Rendimiento y Diagnóstico -->
-                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2.5">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="text-slate-400 font-medium">Indicador de Rendimiento del Reactor</span>
-                            <span id="perf-text" class="font-mono font-semibold text-emerald-400">100.0% de capacidad nominal</span>
+                            <span class="text-slate-600 font-semibold">Indicador de Rendimiento del Reactor</span>
+                            <span id="perf-text" class="font-mono font-bold text-emerald-700">100.0% de capacidad nominal</span>
                         </div>
-                        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden p-0.5">
+                        <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden p-0.5">
                             <div id="perf-bar" class="h-full rounded-full bg-emerald-500 transition-width" style="width: 100%"></div>
                         </div>
-                        <p id="diagnostic-msg" class="text-xs text-slate-300 pt-1">
-                            El reactor opera en rango óptimo de producción (≥ 85%).
+                        <p id="diagnostic-msg" class="text-xs text-slate-600 pt-0.5">
+                            El reactor opera en rango óptimo de producción nominal (≥ 85%).
                         </p>
                     </div>
 
                     <!-- Desglose Intermedio -->
-                    <div class="bg-slate-950/70 border border-slate-800/90 rounded-xl p-4 space-y-2">
-                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">
                             Desglose Intermedio del Cálculo
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
-                            <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3">
-                                <span class="text-slate-400 block text-[11px] font-sans mb-0.5">Caudal convertido a Nm³/h:</span>
-                                <span id="step-flow-nm3" class="text-cyan-300 font-bold">55 × 60 / 1000 = 3.300 Nm³/h</span>
+                            <div class="bg-white border border-slate-200 rounded-lg p-3">
+                                <span class="text-slate-500 block text-[11px] font-sans mb-0.5">Caudal convertido a Nm³/h:</span>
+                                <span id="step-flow-nm3" class="text-sky-700 font-bold">55 × 60 / 1000 = 3.300 Nm³/h</span>
                             </div>
-                            <div class="bg-slate-900/90 border border-slate-800 rounded-lg p-3">
-                                <span class="text-slate-400 block text-[11px] font-sans mb-0.5">Fórmula aplicada (g/h):</span>
-                                <span id="step-prod-formula" class="text-emerald-300 font-bold">6.06 × 3.300 = 20.00 g/h</span>
+                            <div class="bg-white border border-slate-200 rounded-lg p-3">
+                                <span class="text-slate-500 block text-[11px] font-sans mb-0.5">Fórmula aplicada (g/h):</span>
+                                <span id="step-prod-formula" class="text-emerald-700 font-bold">6.06 × 3.300 = 20.00 g/h</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Controles de Registro y Exportación -->
                     <div class="space-y-3 pt-1">
-                        <details id="report-meta-details" class="group bg-slate-950/90 border border-slate-800 rounded-xl overflow-hidden">
-                            <summary class="cursor-pointer select-none px-4 py-2.5 text-xs font-medium text-slate-300 hover:text-cyan-300 flex items-center justify-between transition">
+                        <details id="report-meta-details" class="group bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                            <summary class="cursor-pointer select-none px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-sky-700 flex items-center justify-between transition">
                                 <span class="flex items-center gap-2">
-                                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                    <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                                     Datos opcionales de ficha técnica (Cliente / Equipo / Técnico)
                                 </span>
-                                <span class="text-[11px] font-mono text-slate-500 group-open:rotate-180 transition-transform">▼</span>
+                                <span class="text-[11px] font-mono text-slate-400 group-open:rotate-180 transition-transform">▼</span>
                             </summary>
-                            <div class="p-4 pt-2 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-4 pt-3 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white">
                                 <div>
-                                    <label for="meta-client" class="block text-slate-400 mb-1">Cliente / Instalación</label>
-                                    <input type="text" id="meta-client" placeholder="Ej: Planta Tratamiento Norte" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-lg px-3 py-2 text-white placeholder-slate-600 outline-none">
+                                    <label for="meta-client" class="block text-slate-600 font-medium mb-1">Cliente / Instalación</label>
+                                    <input type="text" id="meta-client" placeholder="Ej: Planta Tratamiento Norte" class="w-full bg-slate-50 border border-slate-300 focus:border-sky-500 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 outline-none">
                                 </div>
                                 <div>
-                                    <label for="meta-equipment" class="block text-slate-400 mb-1">Equipo / Reactor ID</label>
-                                    <input type="text" id="meta-equipment" placeholder="Ej: Equipo 1 / Generador O3" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-lg px-3 py-2 text-white placeholder-slate-600 outline-none">
+                                    <label for="meta-equipment" class="block text-slate-600 font-medium mb-1">Equipo / Reactor ID</label>
+                                    <input type="text" id="meta-equipment" placeholder="Ej: Equipo 1 / Generador O3" class="w-full bg-slate-50 border border-slate-300 focus:border-sky-500 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 outline-none">
                                 </div>
                                 <div>
-                                    <label for="meta-technician" class="block text-slate-400 mb-1">Técnico Responsable</label>
-                                    <input type="text" id="meta-technician" placeholder="Ej: J. Martínez" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-lg px-3 py-2 text-white placeholder-slate-600 outline-none">
+                                    <label for="meta-technician" class="block text-slate-600 font-medium mb-1">Técnico Responsable</label>
+                                    <input type="text" id="meta-technician" placeholder="Ej: J. Martínez" class="w-full bg-slate-50 border border-slate-300 focus:border-sky-500 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 outline-none">
                                 </div>
                                 <div>
-                                    <label for="meta-notes" class="block text-slate-400 mb-1">Observaciones</label>
-                                    <input type="text" id="meta-notes" placeholder="Ej: Aire seco punto rocío -40°C" class="w-full bg-slate-900 border border-slate-700 focus:border-cyan-500 rounded-lg px-3 py-2 text-white placeholder-slate-600 outline-none">
+                                    <label for="meta-notes" class="block text-slate-600 font-medium mb-1">Observaciones</label>
+                                    <input type="text" id="meta-notes" placeholder="Ej: Aire seco punto rocío -40°C" class="w-full bg-slate-50 border border-slate-300 focus:border-sky-500 rounded-lg px-3 py-2 text-slate-900 placeholder-slate-400 outline-none">
                                 </div>
                             </div>
                         </details>
 
-                        <!-- Fila 1: Etiqueta rápida + Guardar en Firebase -->
                         <div class="flex flex-col sm:flex-row gap-2.5">
                             <div class="flex-grow flex gap-2">
                                 <input
                                     type="text"
                                     id="input-note"
                                     placeholder="Etiqueta opcional (ej: Equipo 1 / Cliente)"
-                                    class="w-full bg-slate-950 border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 outline-none"
+                                    class="w-full bg-slate-50 border border-slate-300 focus:bg-white focus:border-sky-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 outline-none"
                                 >
-                                <button type="button" onclick="saveMeasurement()" class="shrink-0 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-semibold text-xs transition shadow-lg shadow-cyan-500/10 flex items-center gap-1.5">
+                                <button type="button" onclick="saveMeasurement()" class="shrink-0 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-xs transition shadow-sm flex items-center gap-1.5">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                                     Guardar
                                 </button>
                             </div>
-                            <button type="button" onclick="copyCurrentResult()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-xs transition flex items-center justify-center gap-1.5">
-                                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            <button type="button" onclick="copyCurrentResult()" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                                 Copiar Resumen
                             </button>
                         </div>
 
-                        <!-- Fila 2: Descarga de Informe Técnico Individual -->
-                        <div class="flex flex-col sm:flex-row gap-2.5">
-                            <button type="button" onclick="downloadCurrentReport()" class="flex-grow px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/10 flex items-center justify-center gap-2">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                Descargar Informe Individual (.html)
-                            </button>
-                        </div>
+                        <button type="button" onclick="downloadCurrentReport()" class="w-full px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            Descargar Informe Individual (.html)
+                        </button>
                     </div>
                 </div>
 
             </section>
         </div>
 
-        <!-- SECCIÓN INFERIOR: HISTORIAL EN FIREBASE REALTIME DATABASE -->
-        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <!-- HISTORIAL EN FIREBASE REALTIME DATABASE -->
+        <section class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div>
-                    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
                         Historial de Mediciones (Realtime Database)
-                        <span id="history-count" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-slate-700">0</span>
+                        <span id="history-count" class="text-[11px] font-mono px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">0</span>
                     </h2>
-                    <p class="text-xs text-slate-400">Sincronizado en tiempo real con Firebase. Descarga cada informe individual o exporta todo a CSV.</p>
+                    <p class="text-xs text-slate-500">Sincronizado en tiempo real con Firebase. Indica si se midió con Aire Ambiente o Concentrador O₂.</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="button" onclick="exportCSV()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition flex items-center gap-1.5">
+                    <button type="button" onclick="exportCSV()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white hover:bg-slate-50 text-sky-700 border border-slate-300 transition flex items-center gap-1.5 shadow-sm">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                         Exportar CSV
                     </button>
-                    <button type="button" onclick="clearHistory()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 border border-slate-700 transition">
+                    <button type="button" onclick="clearHistory()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-300 hover:border-rose-200 transition shadow-sm">
                         Limpiar
                     </button>
                 </div>
@@ -352,20 +415,21 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-slate-800 text-[11px] font-mono uppercase text-slate-400">
-                            <th class="py-2.5 px-3">Fecha / Hora</th>
+                        <tr class="border-b border-slate-200 text-[11px] font-mono uppercase text-slate-500 bg-slate-50">
+                            <th class="py-2.5 px-3 rounded-tl-lg">Fecha / Hora</th>
+                            <th class="py-2.5 px-3">Suministro</th>
                             <th class="py-2.5 px-3">Etiqueta / Equipo</th>
                             <th class="py-2.5 px-3">Analizador</th>
-                            <th class="py-2.5 px-3">Bomba</th>
+                            <th class="py-2.5 px-3">Caudal</th>
                             <th class="py-2.5 px-3">Reactor</th>
-                            <th class="py-2.5 px-3 text-cyan-400">Producción</th>
+                            <th class="py-2.5 px-3 text-sky-700">Producción</th>
                             <th class="py-2.5 px-3">Rendimiento</th>
-                            <th class="py-2.5 px-3 text-right">Acciones</th>
+                            <th class="py-2.5 px-3 text-right rounded-tr-lg">Acciones</th>
                         </tr>
                     </thead>
-                    <tbody id="history-tbody" class="divide-y divide-slate-800/70 text-xs font-mono">
+                    <tbody id="history-tbody" class="divide-y divide-slate-100 text-xs font-mono">
                         <tr id="empty-history-row">
-                            <td colspan="8" class="py-6 text-center text-slate-500 font-sans">
+                            <td colspan="9" class="py-6 text-center text-slate-500 font-sans">
                                 Cargando registros desde Firebase Realtime Database...
                             </td>
                         </tr>
@@ -377,11 +441,11 @@
     </main>
 
     <!-- Pie de página -->
-    <footer class="border-t border-slate-900 py-4 text-center text-xs text-slate-500">
-        Fórmula: <span class="font-mono text-slate-400">Producción (g/h) = Concentración (g/Nm³) × [(Caudal L/min × 60) / 1000]</span>
+    <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+        Fórmula: <span class="font-mono text-slate-700 font-semibold">Producción (g/h) = Concentración (g/Nm³) × [(Caudal L/min × 60) / 1000]</span>
     </footer>
 
-    <!-- Firebase SDK v11.4.0 y Lógica con Realtime Database -->
+    <!-- Firebase SDK v11.4.0 y Lógica -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
         import {
@@ -393,7 +457,6 @@
             onValue
         } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-database.js";
 
-        // Configuración de Firebase con tu Realtime Database integrada
         const firebaseConfig = {
             apiKey: "AIzaSyD1pNE2TlcZW8WVLFTQetgDHEGwd2A7kOc",
             authDomain: "calculadora-ozono.firebaseapp.com",
@@ -405,35 +468,38 @@
             measurementId: "G-Z8H8N5SMHT"
         };
 
-        // Inicializar Firebase y Realtime Database
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
         const medicionesRef = ref(db, "mediciones");
 
-        // Monitorear estado de conexión en vivo
         onValue(ref(db, ".info/connected"), (snap) => {
             const connected = snap.val() === true;
             const dot = document.getElementById("db-dot");
             const txt = document.getElementById("db-status-text");
             if (connected) {
-                dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+                dot.className = "w-2 h-2 rounded-full bg-emerald-500";
                 txt.textContent = "DB Conectada";
-                txt.className = "text-emerald-300 font-semibold";
+                txt.className = "text-emerald-700 font-semibold";
             } else {
                 dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
                 txt.textContent = "Conectando DB...";
-                txt.className = "text-slate-300";
+                txt.className = "text-slate-500";
             }
         });
 
+        let currentMode = 'aire'; // 'aire' | 'oxigeno'
         let measurementsHistory = [];
         let lastCalculation = {
+            supplyType: 'aire',
+            supplyLabel: 'Aire Ambiente',
+            o2Purity: 21,
             conc: 6.06,
             flowLmin: 55,
             flowNm3h: 3.3,
             reactorNominal: 20,
             gramsPerHour: 20.00,
             gramsPerMin: 0.333,
+            wtPercent: 0.47,
             percentage: 100.0
         };
 
@@ -443,9 +509,81 @@
             return div.innerHTML;
         }
 
-        /**
-         * Escucha en tiempo real los registros guardados en Realtime Database
-         */
+        function switchMode(mode) {
+            currentMode = mode;
+            const tabAire = document.getElementById('tab-aire');
+            const tabOxi = document.getElementById('tab-oxigeno');
+            const banner = document.getElementById('mode-banner');
+            const bannerDot = document.getElementById('mode-banner-dot');
+            const bannerText = document.getElementById('mode-banner-text');
+            const bannerBadge = document.getElementById('mode-banner-badge');
+            const sec1Title = document.getElementById('section1-title');
+            const sec1Dot = document.getElementById('section1-dot');
+            const flowLabel = document.getElementById('flow-label');
+            const concHelp = document.getElementById('conc-help');
+            const o2PurityGroup = document.getElementById('o2-purity-group');
+            const presets = document.getElementById('flow-presets');
+
+            if (mode === 'aire') {
+                tabAire.className = "px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-sky-700 shadow-sm border border-sky-200";
+                tabOxi.className = "px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/60 border border-transparent";
+
+                banner.className = "bg-sky-50 border border-sky-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-sky-900 flex flex-wrap items-center justify-between gap-2";
+                bannerDot.className = "w-2.5 h-2.5 rounded-full bg-sky-500";
+                bannerText.innerHTML = "<strong>Modo Aire Ambiente (~21% O₂):</strong> Cálculo con densidad de aire seco (1.293 kg/Nm³). Ideal para bombas de caudal alto (30 – 100 L/min).";
+                bannerBadge.className = "font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-sky-700 border border-sky-200";
+                bannerBadge.textContent = "1% wt ≈ 12.93 g/Nm³";
+
+                sec1Title.className = "text-sm font-bold uppercase tracking-wider text-sky-700 flex items-center gap-2";
+                sec1Dot.className = "w-2 h-2 rounded-full bg-sky-500";
+                flowLabel.textContent = "2. Caudal Bomba de Aire";
+                concHelp.textContent = "Concentración típica con bomba de aire: 4 – 20 g/Nm³.";
+                o2PurityGroup.classList.add('hidden');
+
+                presets.innerHTML = `
+                    <button type="button" onclick="setFlow(30, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">30 L/m</button>
+                    <button type="button" onclick="setFlow(55, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold transition">55 L/m (Defecto)</button>
+                    <button type="button" onclick="setFlow(80, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">80 L/m</button>
+                    <button type="button" onclick="setFlow(100, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">100 L/m</button>
+                `;
+
+                document.getElementById('input-conc').value = '6.06';
+                document.getElementById('input-flow-unit').value = 'lmin';
+                document.getElementById('input-flow').value = '55';
+                document.getElementById('input-reactor').value = '20';
+            } else {
+                tabOxi.className = "px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 bg-white text-emerald-700 shadow-sm border border-emerald-200";
+                tabAire.className = "px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-white/60 border border-transparent";
+
+                banner.className = "bg-emerald-50 border border-emerald-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-emerald-900 flex flex-wrap items-center justify-between gap-2";
+                bannerDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+                bannerText.innerHTML = "<strong>Modo Concentrador de Oxígeno (O₂):</strong> Cálculo con densidad de oxígeno puro (1.429 kg/Nm³). Ideal para caudales bajos (2 – 10 L/min).";
+                bannerBadge.className = "font-mono text-[11px] font-bold px-2.5 py-1 rounded-full bg-white text-emerald-700 border border-emerald-200";
+                bannerBadge.textContent = "1% wt ≈ 14.29 g/Nm³";
+
+                sec1Title.className = "text-sm font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2";
+                sec1Dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+                flowLabel.textContent = "2. Caudal Concentrador O₂";
+                concHelp.textContent = "Concentración típica con concentrador O₂: 30 – 120 g/Nm³.";
+                o2PurityGroup.classList.remove('hidden');
+
+                presets.innerHTML = `
+                    <button type="button" onclick="setFlow(2, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">2 L/m</button>
+                    <button type="button" onclick="setFlow(3, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">3 L/m</button>
+                    <button type="button" onclick="setFlow(5, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold transition">5 L/m (Defecto)</button>
+                    <button type="button" onclick="setFlow(8, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">8 L/m</button>
+                    <button type="button" onclick="setFlow(10, 'lmin')" class="text-xs font-mono px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">10 L/m</button>
+                `;
+
+                document.getElementById('input-conc').value = '66.67';
+                document.getElementById('input-flow-unit').value = 'lmin';
+                document.getElementById('input-flow').value = '5';
+                document.getElementById('input-reactor').value = '20';
+            }
+
+            calculateOzone();
+        }
+
         function subscribeToFirebaseHistory() {
             onValue(medicionesRef, (snapshot) => {
                 const data = snapshot.val();
@@ -457,43 +595,36 @@
                             ...val
                         });
                     });
-                    // Ordenar del más reciente al más antiguo
                     measurementsHistory.sort((a, b) => (b.timestamp || b.id) - (a.timestamp || a.id));
                 }
                 renderHistory();
             }, (err) => {
                 console.error('Error al leer Realtime Database:', err);
                 renderHistory();
-                showToast('Error de permisos en Firebase: verifica las reglas de Realtime Database', 'warning');
+                showToast('Error de permisos en Firebase: verifica las reglas', 'warning');
             });
         }
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-
             const colors = {
-                info: 'bg-slate-800 border-cyan-500/50 text-white',
-                success: 'bg-emerald-950 border-emerald-500/50 text-emerald-100',
-                warning: 'bg-amber-950 border-amber-500/50 text-amber-100'
+                info: 'bg-slate-900 border-slate-700 text-white',
+                success: 'bg-emerald-700 border-emerald-600 text-white',
+                warning: 'bg-amber-600 border-amber-500 text-white'
             };
-
             toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-medium flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
             toast.textContent = message;
-
             container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
                 setTimeout(() => toast.remove(), 300);
             }, 3000);
         }
 
-        function setFlow(val) {
+        function setFlow(val, unit = 'lmin') {
+            document.getElementById('input-flow-unit').value = unit;
             document.getElementById('input-flow').value = val;
             calculateOzone();
         }
@@ -504,15 +635,12 @@
         }
 
         function resetDefaults() {
-            document.getElementById('input-conc').value = '6.06';
-            document.getElementById('input-flow').value = '55';
-            document.getElementById('input-reactor').value = '20';
             document.getElementById('input-note').value = '';
             document.getElementById('meta-client').value = '';
             document.getElementById('meta-equipment').value = '';
             document.getElementById('meta-technician').value = '';
             document.getElementById('meta-notes').value = '';
-            calculateOzone();
+            switchMode(currentMode);
             showToast('Valores restablecidos por defecto', 'info');
         }
 
@@ -520,37 +648,79 @@
             try {
                 const rawConc = parseFloat(document.getElementById('input-conc').value);
                 const rawFlow = parseFloat(document.getElementById('input-flow').value);
+                const flowUnit = document.getElementById('input-flow-unit').value;
                 const rawReactor = parseFloat(document.getElementById('input-reactor').value);
+                const rawPurity = parseFloat(document.getElementById('input-purity').value);
 
                 const conc = isNaN(rawConc) || rawConc < 0 ? 0 : rawConc;
-                const flowLmin = isNaN(rawFlow) || rawFlow < 0 ? 0 : rawFlow;
+                const flowInput = isNaN(rawFlow) || rawFlow < 0 ? 0 : rawFlow;
                 const reactorNominal = isNaN(rawReactor) || rawReactor <= 0 ? 0 : rawReactor;
+                const o2Purity = currentMode === 'oxigeno' ? (isNaN(rawPurity) ? 93 : Math.min(Math.max(rawPurity, 80), 100)) : 21;
 
-                const flowNm3h = (flowLmin * 60) / 1000;
+                let flowNm3h = 0;
+                let flowLmin = 0;
+                let unitLabel = 'L/min';
+                let stepFlowText = '';
+
+                if (flowUnit === 'lmin') {
+                    unitLabel = 'L/min';
+                    flowLmin = flowInput;
+                    flowNm3h = (flowInput * 60) / 1000;
+                    stepFlowText = `${flowInput} × 60 / 1000 = ${flowNm3h.toFixed(3)} Nm³/h`;
+                } else if (flowUnit === 'lh') {
+                    unitLabel = 'L/h';
+                    flowLmin = flowInput / 60;
+                    flowNm3h = flowInput / 1000;
+                    stepFlowText = `${flowInput} / 1000 = ${flowNm3h.toFixed(3)} Nm³/h`;
+                } else {
+                    unitLabel = 'Nm³/h';
+                    flowNm3h = flowInput;
+                    flowLmin = (flowInput * 1000) / 60;
+                    stepFlowText = `${flowInput} Nm³/h (directo)`;
+                }
+
+                document.getElementById('flow-unit-badge').textContent = unitLabel;
+
                 const gramsPerHour = conc * flowNm3h;
                 const gramsPerMin = gramsPerHour / 60;
+                const kgPerDay = (gramsPerHour * 24) / 1000;
                 const percentage = reactorNominal > 0 ? (gramsPerHour / reactorNominal) * 100 : 0;
+                const targetConc = (flowNm3h > 0 && reactorNominal > 0) ? (reactorNominal / flowNm3h) : 0;
+
+                // Conversión a % en peso (% wt) según gas portador
+                const gasDensityGperNm3 = currentMode === 'oxigeno' ? 1429 : 1293;
+                const wtPercent = (conc / gasDensityGperNm3) * 100;
 
                 lastCalculation = {
+                    supplyType: currentMode,
+                    supplyLabel: currentMode === 'oxigeno' ? `Concentrador O₂ (${o2Purity}%)` : 'Aire Ambiente (~21%)',
+                    o2Purity,
                     conc,
-                    flowLmin,
+                    flowLmin: Number(flowLmin.toFixed(2)),
                     flowNm3h,
                     reactorNominal,
                     gramsPerHour,
                     gramsPerMin,
+                    wtPercent,
                     percentage
                 };
 
-                document.getElementById('note-flow-val').textContent = `${flowLmin} L/min`;
+                document.getElementById('note-flow-val').textContent = `${flowLmin.toFixed(1)} L/min`;
+                document.getElementById('note-nm3-val').textContent = `${flowNm3h.toFixed(3)} Nm³/h`;
+                document.getElementById('note-target-conc').textContent = `${targetConc.toFixed(2)} g/Nm³`;
+
                 document.getElementById('res-grams-hour').textContent = gramsPerHour.toFixed(2);
                 document.getElementById('res-grams-min').textContent = `${gramsPerMin.toFixed(3)} g/min`;
+                document.getElementById('res-kg-day').textContent = `${kgPerDay.toFixed(3)} kg/día`;
+                document.getElementById('res-target-conc').textContent = `${targetConc.toFixed(2)} g/Nm³`;
+                document.getElementById('res-wt-label').textContent = currentMode === 'oxigeno' ? 'Conc. (% wt en O₂)' : 'Conc. (% wt en Aire)';
+                document.getElementById('res-wt').textContent = `${wtPercent.toFixed(2)}% wt`;
 
                 document.getElementById('res-percent').textContent = percentage.toFixed(1);
                 document.getElementById('res-nominal-ref').textContent = `${reactorNominal.toFixed(1)} g/h`;
                 document.getElementById('perf-text').textContent = `${percentage.toFixed(1)}% de capacidad nominal`;
 
-                document.getElementById('step-flow-nm3').textContent =
-                    `${flowLmin} × 60 / 1000 = ${flowNm3h.toFixed(3)} Nm³/h`;
+                document.getElementById('step-flow-nm3').textContent = stepFlowText;
                 document.getElementById('step-prod-formula').textContent =
                     `${conc.toFixed(2)} × ${flowNm3h.toFixed(3)} = ${gramsPerHour.toFixed(2)} g/h`;
 
@@ -571,42 +741,42 @@
             perfBar.style.width = `${clampedWidth}%`;
 
             percentEl.className = 'text-4xl sm:text-5xl font-mono font-bold tracking-tight';
-            perfTextEl.className = 'font-mono font-semibold';
+            perfTextEl.className = 'font-mono font-bold';
             perfBar.className = 'h-full rounded-full transition-width';
 
             if (reactorNominal <= 0) {
                 percentEl.classList.add('text-slate-400');
-                perfTextEl.classList.add('text-slate-400');
-                perfBar.classList.add('bg-slate-600');
-                badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+                perfTextEl.classList.add('text-slate-500');
+                perfBar.classList.add('bg-slate-400');
+                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200';
                 badge.textContent = 'Sin reactor';
                 diagMsg.textContent = 'Introduce el gramaje nominal del reactor (> 0 g/h) para evaluar el rendimiento.';
                 return;
             }
 
             if (percentage >= 85) {
-                percentEl.classList.add('text-emerald-400');
-                perfTextEl.classList.add('text-emerald-400');
+                percentEl.classList.add('text-emerald-600');
+                perfTextEl.classList.add('text-emerald-700');
                 perfBar.classList.add('bg-emerald-500');
-                badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
+                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
                 badge.textContent = 'Óptimo (≥85%)';
                 diagMsg.textContent = percentage > 105
-                    ? 'Rendimiento superior al nominal (>105%). Verifica alimentación de aire seco/O₂ o calibración de cero del analizador.'
+                    ? 'Rendimiento superior al nominal (>105%). Verifica calibración de cero del analizador o caudal real.'
                     : 'El reactor opera en rango óptimo de producción nominal (≥ 85%).';
             } else if (percentage >= 65) {
-                percentEl.classList.add('text-amber-400');
-                perfTextEl.classList.add('text-amber-400');
+                percentEl.classList.add('text-amber-600');
+                perfTextEl.classList.add('text-amber-700');
                 perfBar.classList.add('bg-amber-500');
-                badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30';
+                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
                 badge.textContent = 'Aceptable (65–84%)';
-                diagMsg.textContent = 'Rendimiento aceptable (65% – 84%). Revisa humedad ambiental, temperatura de trabajo o ajuste de potencia.';
+                diagMsg.textContent = 'Rendimiento aceptable (65% – 84%). Revisa humedad, pureza de gas o temperatura de trabajo.';
             } else {
-                percentEl.classList.add('text-rose-400');
-                perfTextEl.classList.add('text-rose-400');
+                percentEl.classList.add('text-rose-600');
+                perfTextEl.classList.add('text-rose-700');
                 perfBar.classList.add('bg-rose-500');
-                badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/30';
+                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200';
                 badge.textContent = 'Bajo rendimiento (<65%)';
-                diagMsg.textContent = 'Bajo rendimiento (< 65%). Comprueba limpieza del tubo dieléctrico, secador de aire, caudal real de bomba o fuente HV.';
+                diagMsg.textContent = 'Bajo rendimiento (< 65%). Comprueba tubo dieléctrico, alimentación de gas o fuente HV.';
             }
         }
 
@@ -616,7 +786,6 @@
             const equipment = document.getElementById('meta-equipment').value.trim();
             const technician = document.getElementById('meta-technician').value.trim();
             const notes = document.getElementById('meta-notes').value.trim();
-
             return {
                 client: client || 'Instalación General / No especificada',
                 equipment: equipment || customNote || quickNote || `Generador Ozono (${lastCalculation.reactorNominal} g/h)`,
@@ -625,9 +794,6 @@
             };
         }
 
-        /**
-         * Guarda el registro directamente en Firebase Realtime Database
-         */
         async function saveMeasurement() {
             const noteInput = document.getElementById('input-note');
             const eqInput = document.getElementById('meta-equipment').value.trim();
@@ -670,7 +836,7 @@
             if (measurementsHistory.length === 0) {
                 tbody.innerHTML = `
                     <tr id="empty-history-row">
-                        <td colspan="8" class="py-6 text-center text-slate-500 font-sans">
+                        <td colspan="9" class="py-6 text-center text-slate-500 font-sans">
                             Aún no hay mediciones guardadas en Firebase. Pulsa <strong>"Guardar"</strong> arriba para registrar la lectura actual.
                         </td>
                     </tr>
@@ -679,27 +845,33 @@
             }
 
             measurementsHistory.forEach(item => {
-                let pctColor = 'text-emerald-400';
-                if (item.percentage < 65) pctColor = 'text-rose-400';
-                else if (item.percentage < 85) pctColor = 'text-amber-400';
+                let pctColor = 'text-emerald-600';
+                if (item.percentage < 65) pctColor = 'text-rose-600';
+                else if (item.percentage < 85) pctColor = 'text-amber-600';
+
+                const isOxi = item.supplyType === 'oxigeno';
+                const supplyBadge = isOxi
+                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-sans font-semibold text-[10px]">O₂</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 font-sans font-semibold text-[10px]">Aire</span>`;
 
                 const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-800/40 transition';
+                tr.className = 'hover:bg-slate-50 transition';
                 tr.innerHTML = `
-                    <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">${item.date || ''} ${item.time}</td>
-                    <td class="py-2.5 px-3 font-sans font-medium text-slate-200">${escapeHtml(item.note)}</td>
-                    <td class="py-2.5 px-3 text-slate-300">${Number(item.conc).toFixed(2)} g/Nm³</td>
-                    <td class="py-2.5 px-3 text-slate-300">${item.flowLmin} L/m</td>
-                    <td class="py-2.5 px-3 text-slate-300">${item.reactorNominal} g/h</td>
-                    <td class="py-2.5 px-3 font-bold text-cyan-300">${Number(item.gramsPerHour).toFixed(2)} g/h</td>
+                    <td class="py-2.5 px-3 text-slate-500 whitespace-nowrap">${item.date || ''} ${item.time}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap">${supplyBadge}</td>
+                    <td class="py-2.5 px-3 font-sans font-semibold text-slate-800">${escapeHtml(item.note)}</td>
+                    <td class="py-2.5 px-3 text-slate-700">${Number(item.conc).toFixed(2)} g/Nm³</td>
+                    <td class="py-2.5 px-3 text-slate-700">${item.flowLmin} L/m</td>
+                    <td class="py-2.5 px-3 text-slate-700">${item.reactorNominal} g/h</td>
+                    <td class="py-2.5 px-3 font-bold text-sky-700">${Number(item.gramsPerHour).toFixed(2)} g/h</td>
                     <td class="py-2.5 px-3 font-bold ${pctColor}">${Number(item.percentage).toFixed(1)}%</td>
                     <td class="py-2.5 px-3 text-right whitespace-nowrap">
                         <div class="inline-flex items-center justify-end gap-2 font-sans">
-                            <button type="button" onclick="downloadMeasurementReport(${item.id})" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-medium text-[11px] transition inline-flex items-center gap-1" title="Descargar Informe Individual">
+                            <button type="button" onclick="downloadMeasurementReport(${item.id})" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold text-[11px] transition">
                                 Informe
                             </button>
-                            <button type="button" onclick="loadMeasurement(${item.id})" class="text-cyan-400 hover:text-cyan-300 underline text-xs">Cargar</button>
-                            <button type="button" onclick="deleteMeasurement(${item.id})" class="text-slate-500 hover:text-rose-400 text-xs" title="Eliminar">✕</button>
+                            <button type="button" onclick="loadMeasurement(${item.id})" class="text-sky-600 hover:text-sky-800 underline text-xs font-medium">Cargar</button>
+                            <button type="button" onclick="deleteMeasurement(${item.id})" class="text-slate-400 hover:text-rose-600 text-xs font-bold" title="Eliminar">✕</button>
                         </div>
                     </td>
                 `;
@@ -710,9 +882,12 @@
         function loadMeasurement(id) {
             const item = measurementsHistory.find(m => m.id === id);
             if (!item) return;
+            switchMode(item.supplyType === 'oxigeno' ? 'oxigeno' : 'aire');
             document.getElementById('input-conc').value = item.conc;
+            document.getElementById('input-flow-unit').value = 'lmin';
             document.getElementById('input-flow').value = item.flowLmin;
             document.getElementById('input-reactor').value = item.reactorNominal;
+            if (item.o2Purity) document.getElementById('input-purity').value = item.o2Purity;
             calculateOzone();
             showToast(`Cargados datos de "${item.note}"`, 'info');
         }
@@ -751,8 +926,8 @@
                 : record.percentage >= 65
                     ? '#d97706'
                     : '#dc2626';
-
             const gMin = record.gramsPerMin !== undefined ? record.gramsPerMin : (record.gramsPerHour / 60);
+            const supplyText = record.supplyLabel || (record.supplyType === 'oxigeno' ? 'Concentrador de Oxígeno (O₂)' : 'Bomba de Aire Ambiente (~21% O₂)');
 
             return `<!DOCTYPE html>
 <html lang="es">
@@ -785,7 +960,7 @@
     <div class="header">
         <div>
             <h1 class="title">INFORME TÉCNICO DE PRODUCCIÓN DE OZONO (O₃)</h1>
-            <p class="subtitle">Verificación de concentración, caudal másico y rendimiento de reactor</p>
+            <p class="subtitle">Tipo de suministro: ${escapeHtml(supplyText)}</p>
         </div>
         <div class="ref-box">
             <div><strong>Ref:</strong> <span class="mono">${escapeHtml(record.refCode || 'N/A')}</span></div>
@@ -794,15 +969,16 @@
         </div>
     </div>
 
-    <div class="cat-title">1. Categoría: Identificación de Instalación y Equipo</div>
+    <div class="cat-title">1. Identificación de Instalación y Equipo</div>
     <table>
         <tr><th>Cliente / Instalación</th><td>${escapeHtml(record.meta?.client || 'No especificado')}</td></tr>
         <tr><th>Equipo / Etiqueta</th><td>${escapeHtml(record.meta?.equipment || record.note)}</td></tr>
+        <tr><th>Suministro de Gas</th><td>${escapeHtml(supplyText)}</td></tr>
         <tr><th>Técnico Responsable</th><td>${escapeHtml(record.meta?.technician || 'Operador Técnico')}</td></tr>
         <tr><th>Observaciones</th><td>${escapeHtml(record.meta?.notes || '-')}</td></tr>
     </table>
 
-    <div class="cat-title">2. Categoría: Parámetros Medidos en Campo</div>
+    <div class="cat-title">2. Parámetros Medidos en Campo</div>
     <table>
         <thead>
             <tr>
@@ -820,7 +996,7 @@
                 <td>Lectura directa en celda de medida</td>
             </tr>
             <tr>
-                <td>Caudal Bomba de Aire</td>
+                <td>Caudal Suministrado</td>
                 <td class="mono">${record.flowLmin}</td>
                 <td>L/min</td>
                 <td>Equivalente a <span class="mono">${Number(record.flowNm3h).toFixed(3)} Nm³/h</span></td>
@@ -834,7 +1010,7 @@
         </tbody>
     </table>
 
-    <div class="cat-title">3. Categoría: Resultados Calculados y Rendimiento</div>
+    <div class="cat-title">3. Resultados Calculados y Rendimiento</div>
     <div class="kpi-grid">
         <div class="kpi">
             <div class="kpi-label">Producción Real</div>
@@ -910,9 +1086,9 @@
         function copyCurrentResult() {
             const c = lastCalculation;
             const summary = [
-                `📊 Medición Generador de Ozono`,
-                `• Analizador: ${c.conc.toFixed(2)} g/Nm³`,
-                `• Caudal bomba: ${c.flowLmin} L/min (${c.flowNm3h.toFixed(3)} Nm³/h)`,
+                `📊 Medición Generador de Ozono (${c.supplyLabel})`,
+                `• Analizador: ${c.conc.toFixed(2)} g/Nm³ (${c.wtPercent.toFixed(2)}% wt)`,
+                `• Caudal: ${c.flowLmin} L/min (${c.flowNm3h.toFixed(3)} Nm³/h)`,
                 `• Reactor nominal: ${c.reactorNominal} g/h`,
                 `✅ Producción real: ${c.gramsPerHour.toFixed(2)} g/h (${c.gramsPerMin.toFixed(3)} g/min)`,
                 `⚡ Rendimiento: ${c.percentage.toFixed(1)}%`
@@ -924,7 +1100,6 @@
             textArea.style.left = '-9999px';
             document.body.appendChild(textArea);
             textArea.select();
-
             try {
                 document.execCommand('copy');
                 showToast('Resumen copiado al portapapeles', 'success');
@@ -939,11 +1114,11 @@
                 showToast('Guarda al menos una medición antes de exportar', 'warning');
                 return;
             }
-
-            const headers = ['Fecha', 'Hora', 'Equipo/Etiqueta', 'Concentracion (g/Nm3)', 'Caudal Bomba (L/min)', 'Caudal (Nm3/h)', 'Reactor Nominal (g/h)', 'Produccion Real (g/h)', 'Produccion (g/min)', 'Rendimiento (%)'];
+            const headers = ['Fecha', 'Hora', 'Suministro', 'Equipo/Etiqueta', 'Concentracion (g/Nm3)', 'Caudal (L/min)', 'Caudal (Nm3/h)', 'Reactor Nominal (g/h)', 'Produccion Real (g/h)', 'Produccion (g/min)', 'Rendimiento (%)'];
             const rows = measurementsHistory.map(m => [
                 m.date || '',
                 m.time,
+                `"${(m.supplyLabel || (m.supplyType === 'oxigeno' ? 'Concentrador O2' : 'Aire Ambiente')).replace(/"/g, '""')}"`,
                 `"${m.note.replace(/"/g, '""')}"`,
                 Number(m.conc).toFixed(2),
                 m.flowLmin,
@@ -957,7 +1132,6 @@
             const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
             const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-
             const link = document.createElement('a');
             link.href = url;
             link.download = `historial_ozono_${new Date().toISOString().slice(0, 10)}.csv`;
@@ -965,11 +1139,11 @@
             link.click();
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
-
             showToast('Historial CSV descargado', 'success');
         }
 
         Object.assign(window, {
+            switchMode,
             resetDefaults,
             calculateOzone,
             setFlow,
@@ -985,7 +1159,7 @@
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            calculateOzone();
+            switchMode('aire');
             subscribeToFirebaseHistory();
         });
     </script>
